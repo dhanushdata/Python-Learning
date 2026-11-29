@@ -1,17 +1,41 @@
+
+# VS Code
 .vscode/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
 # Virtual environments
 .venv/
 venv/
-
-# Local databases
-db.sqlite3
+env/
 
 # Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Local databases
+db.sqlite3
+db.sqlite3-journal
 
 # Django-generated files
 staticfiles/
 media/
-*.pyo
+
+# Logs
+*.log
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Type checking
+.mypy_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
