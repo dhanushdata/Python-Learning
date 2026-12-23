@@ -1,23 +1,37 @@
-class Student:
-    def __init__(self, name, mark):
-        self.name = name 
-        self.mark = mark
+class User:
+    def __init__(self, username):
+        self._username = username
 
-    def show_info(self):
-        print("Name: ", self.name)
-        print("Mark: ", self.mark)
+    @property
+    def username(self):
+        print("Getter called!")
+        return self._username
 
-    def update_info(self, new_mark):
-        self.mark = new_mark
+    @username.setter
+    def username(self, new_username):
+        print("Setter called!")
 
-student1 = Student("Dinesh", 90)
-student2 = Student("Mark Zuckerberg", 89)
+        if not new_username:
+            print("Username cannot be empty!")
+            return
 
-student1.show_info()
-student2.show_info()
+        self._username = new_username
 
-student1.update_info(99)
 
-print("\n")
+# Create an object
+user = User("Dhanush")
 
-student1.show_info()
+# Read the username (getter)
+print("Current username:", user.username)
+
+# Update the username (setter)
+user.username = "Alex"
+
+# Read the updated username (getter)
+print("Updated username:", user.username)
+
+# Try an invalid update
+user.username = ""
+
+# Check the username again
+print("Final username:", user.username)
