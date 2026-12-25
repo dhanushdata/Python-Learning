@@ -32,5 +32,3 @@ print(user.username)
 
 # Deleter
 del user.username
-
-user.username
